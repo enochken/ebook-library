@@ -301,8 +301,7 @@
         <option value="title">Title A–Z</option>
       </select>
       <button class="btn btn--brass" id="addBtn">+ Add documents</button>
-      <input type="file" id="fileInput" multiple hidden ac
-      cept=".pdf,.txt,.md,.markdown,.epub,.doc,.docx,.rtf">
+      <input type="file" id="fileInput" multiple hidden accept=".pdf,.txt,.md,.markdown,.epub,.doc,.docx,.rtf">
     </div>
   </header>
 
@@ -677,7 +676,9 @@
       readerBody.className = "reader__body is-pdf";
       const blob = content instanceof Blob ? content : new Blob([content], { type: doc.mimeType || "application/pdf" });
       currentObjectUrl = URL.createObjectURL(blob);
-      readerBody.innerHTML = <iframe title="${escapeHtml(doc.title)}" src="${currentObjectUrl}"></iframe>;
+      readerBody.innerHTML = `
+<iframe title="${escapeHtml(doc.title)}" src="${currentObjectUrl}"></iframe>
+`;
     }else if(doc.type === "text"){
       const div = document.createElement("div");
       div.className = "prose";
